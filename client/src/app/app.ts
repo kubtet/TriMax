@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { Header } from './layout/header/header';
+import { httpResource } from '@angular/common/http';
 
 @Component({
   imports: [Header],
@@ -8,5 +9,7 @@ import { Header } from './layout/header/header';
   templateUrl: './app.html',
 })
 export class App {
+  private baseUrl = 'https://localhost:5001/api';
   protected readonly title = signal('TriMax');
+  protected productsResource = httpResource<any>(() => `${this.baseUrl}/products`);
 }
