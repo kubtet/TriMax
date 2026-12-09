@@ -10,4 +10,7 @@ export class ShopService {
   readonly productsResource = httpResource<Pagination<Product>>(
     () => `${this.baseUrl}/products?pageSize=20`,
   );
+
+  readonly brandsResource = httpResource<string[]>(() => `${this.baseUrl}/products/brands`)
+  readonly typesResource = httpResource<string[]>(() => `${this.baseUrl}/products/types`)
 }
