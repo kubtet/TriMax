@@ -1,6 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { Header } from './layout/header/header';
 import { httpResource } from '@angular/common/http';
+import { Pagination } from '../shared/pagination.model';
+import { Product } from '../core/product.model';
 
 @Component({
   imports: [Header],
@@ -11,5 +13,5 @@ import { httpResource } from '@angular/common/http';
 export class App {
   private baseUrl = 'https://localhost:5001/api';
   protected readonly title = signal('TriMax');
-  protected productsResource = httpResource<any>(() => `${this.baseUrl}/products`);
+  protected productsResource = httpResource<Pagination<Product>>(() => `${this.baseUrl}/products`);
 }
