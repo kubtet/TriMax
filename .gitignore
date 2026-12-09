@@ -492,5 +492,5 @@ Infrastructure/Data/SeedData/delivery.json
 Infrastructure/Data/SeedData/products.json
 
 
-client/ssl/localhost.pem
-client/ssl/localhost-key.pem
+client/ssl/
+
