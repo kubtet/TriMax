@@ -1,8 +1,9 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, viewChild } from '@angular/core';
 import { ShopService } from '../../../core/shop.service';
 import { MatDivider } from '@angular/material/divider';
 import { MatSelectionList, MatListOption } from '@angular/material/list';
 import { MatButton } from '@angular/material/button';
+import { MatDialogRef } from '@angular/material/dialog';
 
 @Component({
   imports: [MatDivider, MatSelectionList, MatListOption, MatButton],
@@ -12,4 +13,17 @@ import { MatButton } from '@angular/material/button';
 })
 export class FiltersDialog {
   protected shopService = inject(ShopService);
+  private dialogRef = inject(MatDialogRef<FiltersDialog>);
+
+  private brandList = viewChild.required<MatSelectionList>('brandList');
+  private typeList = viewChild.required<MatSelectionList>('typeList');
+
+  applyFilters() {
+    const selectedBrands = this.brandList().selectedOptions.selected.map((x) => x.value);
+    const selectedTypes = this.typeList().selectedOptions.selected.map((x) => x.value);
+    this.dialogRef.close({
+      selectedBrands,
+      selectedTypes,
+    });
+  }
 }
