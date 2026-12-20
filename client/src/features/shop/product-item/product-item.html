@@ -1,6 +1,12 @@
 @if (product(); as product) {
   <mat-card appearance="raised">
-    <img src="{{ product.pictureUrl }}" alt="picture of {{ product.name }}" />
+    <div class="overflow-hidden">
+      <img
+        class="block w-full h-64 object-cover transition-transform duration-300 hover:scale-110"
+        src="{{ product.pictureUrl }}"
+        alt="picture of {{ product.name }}"
+      />
+    </div>
     <mat-card-content class="mt-2">
       <h6 class="text-sm font-semibold uppercase line-clamp-1">{{ product.name }}</h6>
       <p class="font-light">{{ product.price | currency }}</p>
