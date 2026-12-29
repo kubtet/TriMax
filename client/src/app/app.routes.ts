@@ -5,11 +5,13 @@ import { ProductDetails } from '../features/shop/product-details/product-details
 import { TestErrors } from '../features/test-errors/test-errors';
 import { ServerError } from '../shared/server-error/server-error';
 import { NotFound } from '../shared/not-found/not-found';
+import { Cart } from '../features/cart/cart';
 
 export const routes: Routes = [
   { path: '', component: Home },
   { path: 'shop', component: Shop },
   { path: 'shop/:id', component: ProductDetails },
+  { path: 'cart', component: Cart },
   { path: 'test-errors', component: TestErrors },
   { path: 'server-error', component: ServerError },
   { path: 'not-found', component: NotFound },

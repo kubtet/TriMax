@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
 import { environment } from '../../../environments/environment';
 import { httpResource } from '@angular/common/http';
-import { Product } from '../../../core/product.model';
+import { Product } from '../../../core/models/product.model';
 import { CurrencyPipe } from '@angular/common';
 import { MatAnchor, MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
@@ -18,7 +18,7 @@ import { MatDivider } from '@angular/material/divider';
     MatFormField,
     MatLabel,
     MatInput,
-    MatDivider
+    MatDivider,
   ],
   selector: 'app-product-details',
   styleUrl: './product-details.css',
