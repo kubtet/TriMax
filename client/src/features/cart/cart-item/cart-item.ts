@@ -3,9 +3,10 @@ import { Item } from '../../../core/models/cart.model';
 import { RouterLink } from '@angular/router';
 import { MatIcon } from '@angular/material/icon';
 import { CurrencyPipe } from '@angular/common';
+import { MatButton, MatIconButton } from '@angular/material/button';
 
 @Component({
-  imports: [RouterLink, MatIcon, CurrencyPipe],
+  imports: [RouterLink, MatButton, MatIcon, MatIconButton, CurrencyPipe],
   selector: 'app-cart-item',
   styleUrl: './cart-item.css',
   templateUrl: './cart-item.html',
