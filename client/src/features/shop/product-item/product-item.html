@@ -16,7 +16,7 @@
       <p class="font-light">{{ product.price | currency }}</p>
     </mat-card-content>
     <mat-card-actions>
-      <button mat-stroked-button clas="w-full">
+      <button mat-stroked-button clas="w-full" (click)="cartService.addItemToCart(product)">
         <mat-icon>add_shopping-cart</mat-icon>
         Add to cart
       </button>
