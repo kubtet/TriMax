@@ -1,7 +1,8 @@
 import { inject, Service, signal } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { HttpClient, httpResource } from '@angular/common/http';
-import { Cart } from '../models/cart.model';
+import { Cart, Item } from '../models/cart.model';
+import { Product } from '../models/product.model';
 
 @Service()
 export class CartService {
@@ -21,5 +22,49 @@ export class CartService {
         this.cartResource.set(cart);
       },
     });
+  }
+
+  addItemToCart(item: Item | Product, quantity = 1) {
+    const cart = this.cartResource.value() ?? this.createCart();
+    if (this.isProduct(item)) {
+      item = this.mapProductToCartItem(item);
+    }
+    cart.items = this.addOrUpdateCartItem(cart.items, item, quantity);
+    this.setCart(cart);
+  }
+
+  private addOrUpdateCartItem(items: Item[], item: Item, quantity: number): Item[] {
+    const index = items.findIndex((i) => i.productId === item.productId);
+    if (index === -1) {
+      item.quantity = quantity;
+      items.push(item);
+    } else {
+      items[index].quantity += quantity;
+    }
+
+    return items;
+  }
+
+  private mapProductToCartItem(item: Product): Item {
+    return {
+      productId: item.id,
+      productName: item.name,
+      price: item.price,
+      quantity: 0,
+      pictureUrl: item.pictureUrl,
+      brand: item.brand,
+      type: item.type,
+    };
+  }
+
+  private isProduct(item: Item | Product): item is Product {
+    return (item as Product).id !== undefined;
+  }
+
+  private createCart() {
+    const cart = new Cart();
+    localStorage.setItem('cart_id', cart.id);
+    this.cartId.set(cart.id);
+    return cart;
   }
 }
