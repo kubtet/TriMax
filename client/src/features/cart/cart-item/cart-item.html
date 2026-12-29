@@ -13,6 +13,7 @@
             (click)="cartService.removeItemFromCart(item.productId, item.quantity)"
             mat-button
             class="text-error!"
+            [disabled]="cartService.loading()"
           >
             <mat-icon>delete</mat-icon>
             <span>Delete</span>
@@ -20,11 +21,19 @@
         </div>
       </div>
       <div class="flex items-center gap-3">
-        <button mat-icon-button (click)="cartService.removeItemFromCart(item.productId)">
+        <button
+          [disabled]="cartService.loading()"
+          mat-icon-button
+          (click)="cartService.removeItemFromCart(item.productId)"
+        >
           <mat-icon>remove</mat-icon>
         </button>
         <div class="font-semibold text-xl">{{ item.quantity }}</div>
-        <button mat-icon-button (click)="cartService.addItemToCart(item)">
+        <button
+          [disabled]="cartService.loading()"
+          mat-icon-button
+          (click)="cartService.addItemToCart(item)"
+        >
           <mat-icon>add</mat-icon>
         </button>
       </div>

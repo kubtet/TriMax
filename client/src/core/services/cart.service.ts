@@ -11,6 +11,8 @@ export class CartService {
 
   private cartId = signal<string | null>(localStorage.getItem('cart_id'));
 
+  loading = signal(false);
+
   cartResource = httpResource<Cart>(() =>
     this.cartId() ? `${this.baseUrl}/cart?id=${this.cartId()}` : undefined,
   );
@@ -37,11 +39,13 @@ export class CartService {
   });
 
   setCart(cart: Cart) {
+    this.loading.set(true);
     this.http.post<Cart>(`${this.baseUrl}/cart`, cart).subscribe({
       next: (cart) => {
         this.cartId.set(cart.id);
         this.cartResource.set(cart);
       },
+      complete: () => this.loading.set(false),
     });
   }
 

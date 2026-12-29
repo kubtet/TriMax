@@ -13,7 +13,7 @@
               mat-flat-button
               class="h-14!"
               (click)="updateCart()"
-              [disabled]="quantity() === quantityInCart()"
+              [disabled]="quantity() === quantityInCart() || cartService.loading()"
             >
               <mat-icon>shopping_cart</mat-icon>
               {{ quantityInCart() > 0 ? 'Update cart' : 'Add to cart' }}
@@ -25,7 +25,7 @@
           </div>
 
           @if (quantityInCart() > 0) {
-            <p class="font-light text-sm">{{ quantityInCart() }} already in your cart!</p>
+            <p class="font-light text-sm">{{ quantityInCart() }} already in your cart</p>
           }
 
           <mat-divider class="my-6!" />
