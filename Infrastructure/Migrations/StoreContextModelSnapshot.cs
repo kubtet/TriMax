@@ -16,7 +16,7 @@ partial class StoreContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261229182311_IdentityAdded";
+    public override string LastMigrationId => "20261229203836_AddressAdded";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -27,12 +27,51 @@ partial class StoreContextModelSnapshot : ModelSnapshot
 
         SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+        modelBuilder.Entity("Core.Entities.Address", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<string>("City")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Country")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Line1")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Line2")
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("PostalCode")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("State")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.HasKey("Id");
+
+                b.ToTable("Addresses");
+            });
+
         modelBuilder.Entity("Core.Entities.AppUser", b =>
             {
                 b.Property<string>("Id")
                     .HasColumnType("nvarchar(450)");
 
                 b.Property<int>("AccessFailedCount")
+                    .HasColumnType("int");
+
+                b.Property<int?>("AddressId")
                     .HasColumnType("int");
 
                 b.Property<string>("ConcurrencyStamp")
@@ -86,6 +125,8 @@ partial class StoreContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(256)");
 
                 b.HasKey("Id");
+
+                b.HasIndex("AddressId");
 
                 b.HasIndex("NormalizedEmail")
                     .HasDatabaseName("EmailIndex");
@@ -268,6 +309,15 @@ partial class StoreContextModelSnapshot : ModelSnapshot
                 b.HasKey("UserId", "LoginProvider", "Name");
 
                 b.ToTable("AspNetUserTokens");
+            });
+
+        modelBuilder.Entity("Core.Entities.AppUser", b =>
+            {
+                b.HasOne("Core.Entities.Address", "Address")
+                    .WithMany()
+                    .HasForeignKey("AddressId");
+
+                b.Navigation("Address");
             });
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
