@@ -22,7 +22,7 @@ export class CartService {
   totals = computed(() => {
     const items = this.cartResource.value()?.items;
 
-    const subtotal = items?.reduce((sum, item) => sum + item.price + item.quantity, 0) ?? 0;
+    const subtotal = items?.reduce((sum, item) => sum + item.price * item.quantity, 0) ?? 0;
     const shipping = 0;
     const discount = 0;
 
@@ -73,7 +73,7 @@ export class CartService {
   }
 
   deleteCart() {
-    this.http.delete(this.baseUrl + 'cart?id=' + this.cartResource.value()?.id).subscribe({
+    this.http.delete(this.baseUrl + '/cart?id=' + this.cartResource.value()?.id).subscribe({
       next: () => {
         localStorage.removeItem('cart_id');
         this.cartResource.value.set(undefined);

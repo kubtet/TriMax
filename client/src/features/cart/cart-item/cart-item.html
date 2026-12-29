@@ -9,23 +9,27 @@
           {{ item.productName }}
         </a>
         <div class="flex items-center gap-4">
-          <button mat-button class="text-error!">
+          <button
+            (click)="cartService.removeItemFromCart(item.productId, item.quantity)"
+            mat-button
+            class="text-error!"
+          >
             <mat-icon>delete</mat-icon>
             <span>Delete</span>
           </button>
         </div>
       </div>
       <div class="flex items-center gap-3">
-        <button mat-icon-button>
+        <button mat-icon-button (click)="cartService.removeItemFromCart(item.productId)">
           <mat-icon>remove</mat-icon>
         </button>
         <div class="font-semibold text-xl">{{ item.quantity }}</div>
-        <button mat-icon-button>
+        <button mat-icon-button (click)="cartService.addItemToCart(item)">
           <mat-icon>add</mat-icon>
         </button>
       </div>
       <div class="text-end w-32 ml-auto">
-        <p class="font-bold text-xl">{{ item.price | currency }}</p>
+        <p class="font-bold text-xl">{{ item.price * item.quantity | currency }}</p>
       </div>
     </div>
   </div>
