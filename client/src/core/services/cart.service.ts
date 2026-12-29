@@ -19,6 +19,23 @@ export class CartService {
     return this.cartResource.value()?.items.reduce((sum, item) => sum + item.quantity, 0);
   });
 
+  totals = computed(() => {
+    const items = this.cartResource.value()?.items;
+
+    const subtotal = items?.reduce((sum, item) => sum + item.price + item.quantity, 0) ?? 0;
+    const shipping = 0;
+    const discount = 0;
+
+    const total = subtotal + shipping - discount;
+
+    return {
+      subtotal,
+      shipping,
+      discount,
+      total,
+    };
+  });
+
   setCart(cart: Cart) {
     this.http.post<Cart>(`${this.baseUrl}/cart`, cart).subscribe({
       next: (cart) => {

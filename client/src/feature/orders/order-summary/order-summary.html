@@ -4,19 +4,19 @@
     <div class="space-y-4">
       <dl class="flex items-center justify-between gap-4">
         <dt class="font-light">Subtotal</dt>
-        <dd>{{ 100 | currency }}</dd>
+        <dd>{{ cartService.totals().subtotal | currency }}</dd>
       </dl>
       <dl class="flex items-center justify-between gap-4">
         <dt class="font-light">Discount</dt>
-        <dd class="text-green-600">{{ -100 | currency }}</dd>
+        <dd class="text-green-600">{{ cartService.totals().discount | currency }}</dd>
       </dl>
       <dl class="flex items-center justify-between gap-4">
         <dt class="font-light">Delivery fee</dt>
-        <dd>{{ 100 | currency }}</dd>
+        <dd>{{ cartService.totals().shipping | currency }}</dd>
       </dl>
       <dl class="flex items-center justify-between gap-4">
         <dt class="font-light">Total</dt>
-        <dd>{{ 100 | currency }}</dd>
+        <dd>{{ cartService.totals().total | currency }}</dd>
       </dl>
     </div>
 
@@ -31,7 +31,7 @@
       <label class="mb-2 block text-sm">Do you have a voucher code?</label>
       <mat-form-field appearance="outline">
         <mat-label>Voucher code</mat-label>
-        <input type="text" matInput/>
+        <input type="text" matInput />
       </mat-form-field>
 
       <button mat-flat-button>Apply code</button>
