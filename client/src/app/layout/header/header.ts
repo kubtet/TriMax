@@ -5,6 +5,7 @@ import { MatIcon } from '@angular/material/icon';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { BusyService } from '../../../core/services/busy.service';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { CartService } from '../../../core/services/cart.service';
 
 @Component({
   imports: [MatBadge, MatButton, MatIcon, MatProgressSpinner, RouterLink, RouterLinkActive],
@@ -14,4 +15,5 @@ import { MatProgressSpinner } from '@angular/material/progress-spinner';
 })
 export class Header {
   protected busyService = inject(BusyService);
+  protected cartService = inject(CartService);
 }

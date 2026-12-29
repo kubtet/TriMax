@@ -1,4 +1,4 @@
-import { inject, Service, signal } from '@angular/core';
+import { computed, inject, Service, signal } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { HttpClient, httpResource } from '@angular/common/http';
 import { Cart, Item } from '../models/cart.model';
@@ -14,6 +14,10 @@ export class CartService {
   cartResource = httpResource<Cart>(() =>
     this.cartId() ? `${this.baseUrl}/cart?id=${this.cartId()}` : undefined,
   );
+
+  itemCount = computed(() => {
+    return this.cartResource.value()?.items.reduce((sum, item) => sum + item.quantity, 0);
+  });
 
   setCart(cart: Cart) {
     this.http.post<Cart>(`${this.baseUrl}/cart`, cart).subscribe({
