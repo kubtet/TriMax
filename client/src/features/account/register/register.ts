@@ -8,9 +8,10 @@ import { MatCard } from '@angular/material/card';
 import { MatFormField, MatLabel, MatError } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { MatButton } from '@angular/material/button';
+import { TextField } from '../../../shared/text-field/text-field';
 
 @Component({
-  imports: [MatCard, MatFormField, MatLabel, MatInput, FormField, MatButton, MatError],
+  imports: [MatCard, MatFormField, MatLabel, MatInput, FormField, MatButton, MatError, TextField],
   selector: 'app-register',
   styleUrl: './register.css',
   templateUrl: './register.html',
