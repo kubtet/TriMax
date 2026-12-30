@@ -27,6 +27,7 @@ export class Register {
   });
 
   protected loading = signal(false);
+  protected validationErrors = signal<string[]>([]);
 
   protected registerForm = form(this.registerModel);
 
@@ -38,7 +39,10 @@ export class Register {
         this.snackbar.success('Registration successful - you can now login!');
         void this.router.navigateByUrl('/account/login');
       },
-      error: () => this.loading.set(false),
+      error: (error) => {
+        if (Array.isArray(error)) this.validationErrors.set(error);
+        this.loading.set(false);
+      },
     });
   }
 }
