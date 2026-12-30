@@ -17,7 +17,7 @@ import { MatAnchor, MatButton } from '@angular/material/button';
 export class Login {
   private accountService = inject(AccountService);
   private router = inject(Router);
-  protected laoding = signal(false);
+  protected loading = signal(false);
 
   protected loginModel = signal<LoginData>({
     email: '',
@@ -28,13 +28,13 @@ export class Login {
 
   onSubmit(event: Event) {
     event.preventDefault();
-    this.laoding.set(true);
+    this.loading.set(true);
     this.accountService.login(this.loginModel()).subscribe({
       next: () => {
         this.accountService.userResource.reload();
         void this.router.navigateByUrl('/shop');
       },
-      error: () => this.laoding.set(false),
+      error: () => this.loading.set(false),
     });
   }
 }

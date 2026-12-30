@@ -21,5 +21,5 @@ export type LoginData = {
 
 export type RegisterData = {
   firstName: string;
-  LastName: string;
+  lastName: string;
 } & LoginData;

@@ -19,6 +19,16 @@
   );
 }
 
+.snackbar-success {
+  @include mat.snack-bar-overrides(
+    (
+      button-color: white,
+      container-color: green,
+      supporting-text-color: white,
+    )
+  );
+}
+
 html {
   height: 100%;
   @include mat.theme(
