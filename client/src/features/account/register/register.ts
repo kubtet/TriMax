@@ -3,14 +3,14 @@ import { AccountService } from '../../../core/services/account.service';
 import { SnackbarService } from '../../../core/services/snackbar.service';
 import { Router } from '@angular/router';
 import { RegisterData } from '../../../core/models/user.model';
-import { form, FormField } from '@angular/forms/signals';
+import { email, form, FormField, required } from '@angular/forms/signals';
 import { MatCard } from '@angular/material/card';
-import { MatFormField, MatLabel } from '@angular/material/form-field';
+import { MatFormField, MatLabel, MatError } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { MatButton } from '@angular/material/button';
 
 @Component({
-  imports: [MatCard, MatFormField, MatLabel, MatInput, FormField, MatButton],
+  imports: [MatCard, MatFormField, MatLabel, MatInput, FormField, MatButton, MatError],
   selector: 'app-register',
   styleUrl: './register.css',
   templateUrl: './register.html',
@@ -29,7 +29,13 @@ export class Register {
   protected loading = signal(false);
   protected validationErrors = signal<string[]>([]);
 
-  protected registerForm = form(this.registerModel);
+  protected registerForm = form(this.registerModel, (path) => {
+    required(path.firstName, { message: 'First name is required' });
+    required(path.lastName, { message: 'Last name name is required' });
+    required(path.email, { message: 'Email name is required' });
+    required(path.password, { message: 'Password name is required' });
+    email(path.email, { message: 'Email is invalid' });
+  });
 
   onSubmit(event: Event) {
     event.preventDefault();
