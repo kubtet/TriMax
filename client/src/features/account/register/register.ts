@@ -3,15 +3,13 @@ import { AccountService } from '../../../core/services/account.service';
 import { SnackbarService } from '../../../core/services/snackbar.service';
 import { Router } from '@angular/router';
 import { RegisterData } from '../../../core/models/user.model';
-import { email, form, FormField, required } from '@angular/forms/signals';
+import { email, form, required } from '@angular/forms/signals';
 import { MatCard } from '@angular/material/card';
-import { MatFormField, MatLabel, MatError } from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
 import { MatButton } from '@angular/material/button';
 import { TextField } from '../../../shared/text-field/text-field';
 
 @Component({
-  imports: [MatCard, MatFormField, MatLabel, MatInput, FormField, MatButton, MatError, TextField],
+  imports: [MatCard, MatButton, TextField],
   selector: 'app-register',
   styleUrl: './register.css',
   templateUrl: './register.html',

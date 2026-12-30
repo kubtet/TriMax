@@ -19,6 +19,8 @@ export class Login {
   private router = inject(Router);
   protected loading = signal(false);
 
+  private redirectUrl = history.state?.attemptedUrl[0]?.path ?? '/shop';
+
   protected loginModel = signal<LoginData>({
     email: '',
     password: '',
@@ -31,8 +33,9 @@ export class Login {
     this.loading.set(true);
     this.accountService.login(this.loginModel()).subscribe({
       next: () => {
+        this.loading.set(false);
         this.accountService.userResource.reload();
-        void this.router.navigateByUrl('/shop');
+        void this.router.navigateByUrl(this.redirectUrl);
       },
       error: () => this.loading.set(false),
     });
