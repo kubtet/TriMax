@@ -30,11 +30,11 @@ export class Login {
     event.preventDefault();
     this.laoding.set(true);
     this.accountService.login(this.loginModel()).subscribe({
-      next: (user) => {
+      next: () => {
         this.accountService.userResource.reload();
         void this.router.navigateByUrl('/shop');
       },
-      complete: () => this.laoding.set(false),
+      error: () => this.laoding.set(false),
     });
   }
 }

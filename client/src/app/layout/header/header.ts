@@ -7,9 +7,22 @@ import { BusyService } from '../../../core/services/busy.service';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { CartService } from '../../../core/services/cart.service';
 import { AccountService } from '../../../core/services/account.service';
+import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
+import { MatDivider } from '@angular/material/divider';
 
 @Component({
-  imports: [MatBadge, MatButton, MatIcon, MatProgressSpinner, RouterLink, RouterLinkActive],
+  imports: [
+    MatBadge,
+    MatButton,
+    MatIcon,
+    MatProgressSpinner,
+    RouterLink,
+    RouterLinkActive,
+    MatMenuTrigger,
+    MatMenu,
+    MatMenuItem,
+    MatDivider
+  ],
   selector: 'app-header',
   styleUrl: './header.css',
   templateUrl: './header.html',
