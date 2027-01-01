@@ -1,11 +1,34 @@
 <div>
   <h4 class="text-xl font-semibold">Billing and delivery information</h4>
-  <dl>
-    <dt>Shipping address</dt>
-    <dd class="mt-1 font-light">Shipping address goes here</dd>
-    <dt>Payment details</dt>
-    <dd class="mt-1 font-light">Payment details goes here</dd>
-  </dl>
+  @if (stripeService.confirmationToken(); as token) {
+    <dl>
+      <dt>Shipping address</dt>
+      <dd class="mt-1 font-light">
+        @if (token.shipping && token.shipping.address; as address) {
+          <span>{{ token.shipping.name }} </span>
+          <span>{{ address.line1 }} </span>
+          @if (address.line2) {
+            <span>{{ address.line2 }} </span>
+          }
+          <span>{{ address.city }}, {{ address.state }}, {{ address.postal_code }} </span>
+          <span>{{ address.country }}</span>
+        } @else {
+          <span>No shipping address provided</span>
+        }
+      </dd>
+      <dt>Payment details</dt>
+      <dd class="mt-1 font-light">
+        @if (token.payment_method_preview.card; as card) {
+          <span class="uppercase">{{ card.brand }}</span>
+          <span>
+            ending in {{ card.last4 }} (expires {{ card.exp_month }}/{{ card.exp_year }})</span
+          >
+        } @else {
+          <span>Preparing payment summary</span>
+        }
+      </dd>
+    </dl>
+  }
 </div>
 
 <div class="mt-6 mx-auto w-full">

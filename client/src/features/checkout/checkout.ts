@@ -13,6 +13,14 @@ import { RouterLink } from '@angular/router';
 import { CheckoutReview } from './checkout-review/checkout-review';
 import { CartService } from '../../core/services/cart.service';
 import { CurrencyPipe } from '@angular/common';
+import { SnackbarService } from '../../core/services/snackbar.service';
+
+enum CheckoutStep {
+  Address,
+  Delivery,
+  Payment,
+  Review,
+}
 
 @Component({
   imports: [
@@ -38,6 +46,7 @@ export class Checkout {
   private accountService = inject(AccountService);
   protected saveAddress = signal(false);
   protected cartService = inject(CartService);
+  private snackbar = inject(SnackbarService);
   protected addressComplete = signal(false);
   protected deliveryComplete = signal(false);
   protected paymentComplete = signal(false);
@@ -63,11 +72,15 @@ export class Checkout {
   }
 
   async onStepChange(event: StepperSelectionEvent) {
-    if (event.selectedIndex === 1) {
+    if (event.selectedIndex === CheckoutStep.Delivery) {
       if (this.saveAddress()) {
         const address = await this.getAddressFromStripeAddress();
         address && void firstValueFrom(this.accountService.updateAddress(address));
       }
+    }
+    if (event.selectedIndex === CheckoutStep.Review) {
+      const result = await this.stripeService.createConfirmationToken();
+      if (result?.error) this.snackbar.error(result.error.message ?? 'Payment details invalid');
     }
   }
 

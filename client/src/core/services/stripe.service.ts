@@ -1,8 +1,8 @@
-import { computed, inject, resource, Service } from '@angular/core';
+import { computed, inject, resource, Service, signal } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { CartService } from './cart.service';
 import { HttpClient } from '@angular/common/http';
-import { loadStripe, StripeAddressElementOptions } from '@stripe/stripe-js';
+import { ConfirmationToken, loadStripe, StripeAddressElementOptions } from '@stripe/stripe-js';
 import { firstValueFrom } from 'rxjs';
 import { Cart } from '../models/cart.model';
 import { AccountService } from './account.service';
@@ -13,6 +13,7 @@ export class StripeService {
   private cartService = inject(CartService);
   private accountService = inject(AccountService);
   private http = inject(HttpClient);
+  confirmationToken = signal<ConfirmationToken | undefined>(undefined);
 
   private stripeResource = resource({
     loader: () => loadStripe(environment.stripePublicKey),
@@ -72,5 +73,18 @@ export class StripeService {
     );
     this.cartService.cartResource.set(updatedCart);
     return updatedCart;
+  }
+
+  async createConfirmationToken() {
+    const stripe = this.elementsParams()?.stripe;
+    const elements = this.elementsResource.value();
+    if (!stripe || !elements) return null;
+
+    const submitResult = await elements.submit();
+    if (submitResult.error) return submitResult;
+
+    const result = await stripe.createConfirmationToken({ elements });
+    if (result.confirmationToken) this.confirmationToken.set(result.confirmationToken);
+    return result;
   }
 }
