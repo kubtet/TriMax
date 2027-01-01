@@ -10,6 +10,9 @@ import { firstValueFrom } from 'rxjs';
 import { Address } from '../../core/models/user.model';
 import { CheckoutDelivery } from './checkout-delivery/checkout-delivery';
 import { RouterLink } from '@angular/router';
+import { CheckoutReview } from './checkout-review/checkout-review';
+import { CartService } from '../../core/services/cart.service';
+import { CurrencyPipe } from '@angular/common';
 
 @Component({
   imports: [
@@ -23,6 +26,8 @@ import { RouterLink } from '@angular/router';
     CheckoutDelivery,
     RouterLink,
     MatStepperPrevious,
+    CheckoutReview,
+    CurrencyPipe,
   ],
   selector: 'app-checkout',
   styleUrl: './checkout.css',
@@ -32,6 +37,7 @@ export class Checkout {
   private stripeService = inject(StripeService);
   private accountService = inject(AccountService);
   protected saveAddress = signal(false);
+  protected cartService = inject(CartService);
 
   constructor() {
     afterRenderEffect(() => {
