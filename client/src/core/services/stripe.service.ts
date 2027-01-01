@@ -5,11 +5,13 @@ import { HttpClient } from '@angular/common/http';
 import { loadStripe, StripeAddressElementOptions } from '@stripe/stripe-js';
 import { firstValueFrom } from 'rxjs';
 import { Cart } from '../models/cart.model';
+import { AccountService } from './account.service';
 
 @Service()
 export class StripeService {
   private baseUrl = environment.baseUrl;
   private cartService = inject(CartService);
+  private accountService = inject(AccountService);
   private http = inject(HttpClient);
 
   private stripeResource = resource({
@@ -23,12 +25,26 @@ export class StripeService {
       return stripe && clientSecret ? { stripe, clientSecret } : undefined;
     },
     loader: async ({ params: { stripe, clientSecret } }) => {
+      const user = this.accountService.currentUser();
       const elements = stripe.elements({
         clientSecret,
         locale: 'en',
         appearance: { labels: 'floating' },
       });
-      const options: StripeAddressElementOptions = { mode: 'shipping' };
+      const options: StripeAddressElementOptions = {
+        mode: 'shipping',
+        defaultValues: {
+          name: user?.firstName + ' ' + user?.lastName,
+          address: {
+            line1: user?.address.line1,
+            line2: user?.address.line2,
+            city: user?.address.city,
+            state: user?.address.state,
+            country: user?.address.country ?? 'GB',
+            postal_code: user?.address.postalCode,
+          },
+        },
+      };
       return elements.create('address', options);
     },
   });
