@@ -1,22 +1,54 @@
-import { afterRenderEffect, Component, inject } from '@angular/core';
+import { afterRenderEffect, Component, inject, signal } from '@angular/core';
 import { OrderSummary } from '../orders/order-summary/order-summary';
 import { MatStepper, MatStep, MatStepperNext } from '@angular/material/stepper';
 import { StripeService } from '../../core/services/stripe.service';
 import { MatAnchor, MatButton } from '@angular/material/button';
+import { MatCheckbox } from '@angular/material/checkbox';
+import { StepperSelectionEvent } from '@angular/cdk/stepper';
+import { AccountService } from '../../core/services/account.service';
+import { firstValueFrom } from 'rxjs';
+import { Address } from '../../core/models/user.model';
 
 @Component({
-  imports: [MatStepper, OrderSummary, MatStep, MatAnchor, MatButton, MatStepperNext],
+  imports: [MatStepper, OrderSummary, MatStep, MatAnchor, MatButton, MatStepperNext, MatCheckbox],
   selector: 'app-checkout',
   styleUrl: './checkout.css',
   templateUrl: './checkout.html',
 })
 export class Checkout {
   private stripeService = inject(StripeService);
+  private accountService = inject(AccountService);
+  protected saveAddress = signal(false);
 
   constructor() {
     afterRenderEffect(() => {
       const addressElement = this.stripeService.addressElementResource.value();
       if (addressElement) addressElement.mount('#address-element');
-    })
+    });
+  }
+
+  async onStepChange(event: StepperSelectionEvent) {
+    if (event.selectedIndex === 1) {
+      if (this.saveAddress()) {
+        const address = await this.getAddressFromStripeAddress();
+        address && void firstValueFrom(this.accountService.updateAddress(address));
+      }
+    }
+  }
+
+  private async getAddressFromStripeAddress(): Promise<Address | null> {
+    const addressElement = this.stripeService.addressElementResource.value();
+    const result = await addressElement?.getValue();
+    const address = result?.value.address;
+    if (address) {
+      return {
+        line1: address.line1,
+        line2: address.line2 || undefined,
+        city: address.city,
+        state: address.state,
+        country: address.country,
+        postalCode: address.postal_code,
+      };
+    } else return null;
   }
 }
