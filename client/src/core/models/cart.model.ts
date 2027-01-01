@@ -1,6 +1,9 @@
 export type CartType = {
   id: string;
   items: Item[];
+  deliveryMethodId?: number;
+  paymentMethodId?: string;
+  clientSecret?: string;
 };
 
 export type Item = {
