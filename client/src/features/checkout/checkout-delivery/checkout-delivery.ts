@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, effect, inject, output } from '@angular/core';
 import { CheckoutService } from '../../../core/services/checkout.service';
 import { CartService } from '../../../core/services/cart.service';
 import { MatRadioGroup, MatRadioButton, MatRadioChange } from '@angular/material/radio';
@@ -15,11 +15,18 @@ export class CheckoutDelivery {
   protected checkoutService = inject(CheckoutService);
   protected cartService = inject(CartService);
   private stripeService = inject(StripeService);
+  deliveryComplete = output<boolean>();
+
+  constructor() {
+    effect(() =>
+      this.deliveryComplete.emit(!!this.cartService.cartResource.value()?.deliveryMethodId),
+    );
+  }
 
   async updateDeliveryMethod(event: MatRadioChange) {
     let cart = this.cartService.cartResource.value();
-    if(!cart) return;
-    cart = {...cart, deliveryMethodId: event.value.id};
+    if (!cart) return;
+    cart = { ...cart, deliveryMethodId: event.value.id };
     await this.cartService.setCart(cart);
     await this.stripeService.createOrUpdatePaymentIntent();
   }

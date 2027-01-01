@@ -1,4 +1,4 @@
-import { afterRenderEffect, Component, inject, signal } from '@angular/core';
+import { afterRenderEffect, Component, computed, inject, signal } from '@angular/core';
 import { OrderSummary } from '../orders/order-summary/order-summary';
 import { MatStepper, MatStep, MatStepperNext, MatStepperPrevious } from '@angular/material/stepper';
 import { StripeService } from '../../core/services/stripe.service';
@@ -38,14 +38,27 @@ export class Checkout {
   private accountService = inject(AccountService);
   protected saveAddress = signal(false);
   protected cartService = inject(CartService);
+  protected addressComplete = signal(false);
+  protected deliveryComplete = signal(false);
+  protected paymentComplete = signal(false);
+
+  protected checkoutComplete = computed(() => {
+    return this.addressComplete() && this.deliveryComplete() && this.paymentComplete();
+  });
 
   constructor() {
     afterRenderEffect(() => {
       const addressElement = this.stripeService.addressElementResource.value();
-      if (addressElement) addressElement.mount('#address-element');
+      if (addressElement) {
+        addressElement.mount('#address-element');
+        addressElement.on('change', (event) => this.addressComplete.set(event.complete));
+      }
 
       const paymentElement = this.stripeService.paymentElementResource.value();
-      if (paymentElement) paymentElement.mount('#payment-element');
+      if (paymentElement) {
+        paymentElement.mount('#payment-element');
+        paymentElement.on('change', (event) => this.paymentComplete.set(event.complete));
+      }
     });
   }
 
