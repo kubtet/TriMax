@@ -1,6 +1,6 @@
 import { afterRenderEffect, Component, inject, signal } from '@angular/core';
 import { OrderSummary } from '../orders/order-summary/order-summary';
-import { MatStepper, MatStep, MatStepperNext } from '@angular/material/stepper';
+import { MatStepper, MatStep, MatStepperNext, MatStepperPrevious } from '@angular/material/stepper';
 import { StripeService } from '../../core/services/stripe.service';
 import { MatAnchor, MatButton } from '@angular/material/button';
 import { MatCheckbox } from '@angular/material/checkbox';
@@ -8,9 +8,24 @@ import { StepperSelectionEvent } from '@angular/cdk/stepper';
 import { AccountService } from '../../core/services/account.service';
 import { firstValueFrom } from 'rxjs';
 import { Address } from '../../core/models/user.model';
+import { CheckoutDelivery } from './checkout-delivery/checkout-delivery';
+import { DataRowOutlet } from '@angular/cdk/table';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [MatStepper, OrderSummary, MatStep, MatAnchor, MatButton, MatStepperNext, MatCheckbox],
+  imports: [
+    MatStepper,
+    OrderSummary,
+    MatStep,
+    MatAnchor,
+    MatButton,
+    MatStepperNext,
+    MatCheckbox,
+    CheckoutDelivery,
+    DataRowOutlet,
+    RouterLink,
+    MatStepperPrevious
+  ],
   selector: 'app-checkout',
   styleUrl: './checkout.css',
   templateUrl: './checkout.html',

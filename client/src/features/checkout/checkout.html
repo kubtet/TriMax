@@ -1,6 +1,9 @@
 <div class="flex w-full gap-6">
   <div class="w-3/4">
-    <mat-stepper (selectionChange)="onStepChange($event)" class="bg-(--mat-sys-surface) shadow-sm border border-gray-300 rounded-xl">
+    <mat-stepper
+      (selectionChange)="onStepChange($event)"
+      class="bg-(--mat-sys-surface) shadow-sm border border-gray-300 rounded-xl"
+    >
       <mat-step label="Address">
         <div id="address-element"></div>
         <div class="flex justify-end mt-1">
@@ -10,11 +13,17 @@
         </div>
 
         <div class="flex justify-between mt-6">
-          <button mat-stroked-button>Continue shopping</button>
+          <button mat-stroked-button routerLink="/shop">Continue shopping</button>
           <button mat-flat-button matStepperNext>Next</button>
         </div>
       </mat-step>
-      <mat-step label="Shipping"> Delivery form </mat-step>
+      <mat-step label="Shipping">
+        <app-checkout-delivery />
+        <div class="flex justify-between mt-6">
+          <button mat-stroked-button matStepperPrevious>Back</button>
+          <button mat-flat-button matStepperNext>Next</button>
+        </div>
+      </mat-step>
       <mat-step label="Payments"> Payment form </mat-step>
       <mat-step label="Confirmation"> Review </mat-step>
     </mat-stepper>
