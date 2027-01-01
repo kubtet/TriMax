@@ -1,7 +1,13 @@
 <div class="flex w-full gap-6">
   <div class="w-3/4">
     <mat-stepper class="bg-(--mat-sys-surface) shadow-sm border border-gray-300 rounded-xl">
-      <mat-step label="Address"> Address form </mat-step>
+      <mat-step label="Address">
+        <div id="address-element"></div>
+        <div class="flex justify-between mt-6">
+          <button mat-stroked-button>Continue shopping</button>
+          <button mat-flat-button matStepperNext>Next</button>
+        </div>
+      </mat-step>
       <mat-step label="Shipping"> Delivery form </mat-step>
       <mat-step label="Payments"> Payment form </mat-step>
       <mat-step label="Confirmation"> Review </mat-step>

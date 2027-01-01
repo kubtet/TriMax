@@ -2,7 +2,7 @@ import { inject, resource, Service } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { CartService } from './cart.service';
 import { HttpClient } from '@angular/common/http';
-import { loadStripe } from '@stripe/stripe-js';
+import { loadStripe, StripeAddressElementOptions } from '@stripe/stripe-js';
 import { firstValueFrom } from 'rxjs';
 import { Cart } from '../models/cart.model';
 
@@ -14,6 +14,23 @@ export class StripeService {
 
   private stripeResource = resource({
     loader: () => loadStripe(environment.stripePublicKey),
+  });
+
+  addressElementResource = resource({
+    params: () => {
+      const stripe = this.stripeResource.value();
+      const clientSecret = this.cartService.cartResource.value()?.clientSecret;
+      return stripe && clientSecret ? { stripe, clientSecret } : undefined;
+    },
+    loader: async ({ params: { stripe, clientSecret } }) => {
+      const elements = stripe.elements({
+        clientSecret,
+        locale: 'en',
+        appearance: { labels: 'floating' },
+      });
+      const options: StripeAddressElementOptions = { mode: 'shipping' };
+      return elements.create('address', options);
+    },
   });
 
   async createOrUpdatePaymentIntent() {

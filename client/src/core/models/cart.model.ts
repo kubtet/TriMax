@@ -19,4 +19,7 @@ export type Item = {
 export class Cart implements CartType {
   id = crypto.randomUUID();
   items: Item[] = [];
+  deliveryMethodId?: number;
+  paymentMethodId?: string;
+  clientSecret?: string;
 }
