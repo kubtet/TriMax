@@ -2,7 +2,13 @@ import { computed, inject, resource, Service, signal } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { CartService } from './cart.service';
 import { HttpClient } from '@angular/common/http';
-import { ConfirmationToken, loadStripe, StripeAddressElementOptions } from '@stripe/stripe-js';
+import {
+  ConfirmationToken,
+  loadStripe,
+  PaymentIntent,
+  StripeAddressElementOptions,
+  StripeError,
+} from '@stripe/stripe-js';
 import { firstValueFrom } from 'rxjs';
 import { Cart } from '../models/cart.model';
 import { AccountService } from './account.service';
@@ -86,5 +92,23 @@ export class StripeService {
     const result = await stripe.createConfirmationToken({ elements });
     if (result.confirmationToken) this.confirmationToken.set(result.confirmationToken);
     return result;
+  }
+
+  async confrimPayment(): Promise<{ error?: StripeError; paymentIntent?: PaymentIntent } | null> {
+    const params = this.elementsParams();
+    const elements = this.elementsResource.value();
+    const token = this.confirmationToken()?.id;
+    if (!params || !elements || !token) return null;
+
+    const submitResult = await elements.submit();
+    if (submitResult.error) return submitResult;
+
+    return await params.stripe.confirmPayment({
+      clientSecret: params.clientSecret,
+      confirmParams: {
+        confirmation_token: token,
+      },
+      redirect: 'if_required',
+    });
   }
 }

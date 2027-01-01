@@ -9,11 +9,12 @@ import { AccountService } from '../../core/services/account.service';
 import { firstValueFrom } from 'rxjs';
 import { Address } from '../../core/models/user.model';
 import { CheckoutDelivery } from './checkout-delivery/checkout-delivery';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { CheckoutReview } from './checkout-review/checkout-review';
 import { CartService } from '../../core/services/cart.service';
 import { CurrencyPipe } from '@angular/common';
 import { SnackbarService } from '../../core/services/snackbar.service';
+import { StripeError } from '@stripe/stripe-js';
 
 enum CheckoutStep {
   Address,
@@ -47,9 +48,11 @@ export class Checkout {
   protected saveAddress = signal(false);
   protected cartService = inject(CartService);
   private snackbar = inject(SnackbarService);
+  private router = inject(Router);
   protected addressComplete = signal(false);
   protected deliveryComplete = signal(false);
   protected paymentComplete = signal(false);
+  protected processing = signal(false);
 
   protected checkoutComplete = computed(() => {
     return this.addressComplete() && this.deliveryComplete() && this.paymentComplete();
@@ -81,6 +84,24 @@ export class Checkout {
     if (event.selectedIndex === CheckoutStep.Review) {
       const result = await this.stripeService.createConfirmationToken();
       if (result?.error) this.snackbar.error(result.error.message ?? 'Payment details invalid');
+    }
+  }
+
+  async onConfirmPayment(stepper: MatStepper) {
+    this.processing.set(true);
+    try {
+      const result = await this.stripeService.confrimPayment();
+      if (result?.error) throw result.error;
+      if (result?.paymentIntent?.status === 'succeeded') {
+        this.cartService.deleteCart();
+        this.snackbar.success('Payment successful');
+        void this.router.navigateByUrl('/');
+      }
+    } catch (error) {
+      this.snackbar.error((error as StripeError)?.message ?? 'Payment could not be processed');
+      stepper.previous();
+    } finally {
+      this.processing.set(false);
     }
   }
 
