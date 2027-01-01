@@ -9,7 +9,6 @@ import { AccountService } from '../../core/services/account.service';
 import { firstValueFrom } from 'rxjs';
 import { Address } from '../../core/models/user.model';
 import { CheckoutDelivery } from './checkout-delivery/checkout-delivery';
-import { DataRowOutlet } from '@angular/cdk/table';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -22,9 +21,8 @@ import { RouterLink } from '@angular/router';
     MatStepperNext,
     MatCheckbox,
     CheckoutDelivery,
-    DataRowOutlet,
     RouterLink,
-    MatStepperPrevious
+    MatStepperPrevious,
   ],
   selector: 'app-checkout',
   styleUrl: './checkout.css',
@@ -39,6 +37,9 @@ export class Checkout {
     afterRenderEffect(() => {
       const addressElement = this.stripeService.addressElementResource.value();
       if (addressElement) addressElement.mount('#address-element');
+
+      const paymentElement = this.stripeService.paymentElementResource.value();
+      if (paymentElement) paymentElement.mount('#payment-element');
     });
   }
 

@@ -1,4 +1,4 @@
-import { inject, resource, Service } from '@angular/core';
+import { computed, inject, resource, Service } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { CartService } from './cart.service';
 import { HttpClient } from '@angular/common/http';
@@ -18,19 +18,25 @@ export class StripeService {
     loader: () => loadStripe(environment.stripePublicKey),
   });
 
+  private elementsParams = computed(() => {
+    const stripe = this.stripeResource.value();
+    const clientSecret = this.cartService.cartResource.value()?.clientSecret;
+    return stripe && clientSecret ? { stripe, clientSecret } : undefined;
+  });
+
+  private elementsResource = resource({
+    params: this.elementsParams,
+    loader: async ({ params: { stripe, clientSecret } }) =>
+      stripe.elements({ clientSecret, appearance: { labels: 'floating' }, locale: 'en' }),
+  });
+
   addressElementResource = resource({
-    params: () => {
-      const stripe = this.stripeResource.value();
-      const clientSecret = this.cartService.cartResource.value()?.clientSecret;
-      return stripe && clientSecret ? { stripe, clientSecret } : undefined;
-    },
-    loader: async ({ params: { stripe, clientSecret } }) => {
+    params: computed(() => {
+      const elements = this.elementsResource.value();
       const user = this.accountService.currentUser();
-      const elements = stripe.elements({
-        clientSecret,
-        locale: 'en',
-        appearance: { labels: 'floating' },
-      });
+      return elements && user ? { elements, user } : undefined;
+    }),
+    loader: async ({ params: { elements, user } }) => {
       const options: StripeAddressElementOptions = {
         mode: 'shipping',
         defaultValues: {
@@ -47,6 +53,14 @@ export class StripeService {
       };
       return elements.create('address', options);
     },
+  });
+
+  paymentElementResource = resource({
+    params: computed(() => this.elementsResource.value()),
+    loader: async ({ params: elements }) =>
+      elements.create('payment', {
+        wallets: { applePay: 'never', googlePay: 'never' },
+      }),
   });
 
   async createOrUpdatePaymentIntent() {
